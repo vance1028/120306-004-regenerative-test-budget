@@ -1,0 +1,136 @@
+{
+  "meters": [
+    {
+      "id": "m1",
+      "unit": "old",
+      "boot": "u1",
+      "at": 9,
+      "group": "g1",
+      "total": 6
+    },
+    {
+      "id": "m2",
+      "unit": "new",
+      "boot": "u6",
+      "at": 10,
+      "group": "g1",
+      "powerSigned": -8
+    },
+    {
+      "id": "m3",
+      "unit": "old",
+      "boot": "u2",
+      "at": 18,
+      "group": "g2",
+      "total": 2
+    },
+    {
+      "id": "m4",
+      "unit": "old",
+      "boot": "u1",
+      "at": 13,
+      "group": "g1",
+      "total": 7
+    }
+  ],
+  "sinks": [
+    {
+      "id": "res1",
+      "kind": "reserve",
+      "unit": "old",
+      "group": "g1",
+      "budget": 12
+    },
+    {
+      "id": "r2",
+      "kind": "move-request",
+      "sink": "s1",
+      "from": "g1",
+      "to": "g2",
+      "at": 13
+    },
+    {
+      "id": "r3",
+      "kind": "connect",
+      "sink": "s1",
+      "group": "g2",
+      "at": 17
+    },
+    {
+      "id": "r4",
+      "kind": "released",
+      "unit": "old",
+      "group": "g1",
+      "at": 20
+    }
+  ],
+  "trials": [
+    {
+      "id": "a",
+      "unit": "old",
+      "group": "g1",
+      "phases": [
+        "prep",
+        "regenerate",
+        "stop"
+      ],
+      "separable": [
+        "prep"
+      ]
+    },
+    {
+      "id": "b",
+      "unit": "new",
+      "group": "g2",
+      "phases": [
+        "regenerate"
+      ],
+      "separable": []
+    },
+    {
+      "id": "c",
+      "unit": "local",
+      "group": null,
+      "phases": [
+        "hold"
+      ],
+      "separable": [
+        "hold"
+      ]
+    }
+  ],
+  "capacity": [
+    {
+      "sink": "s1",
+      "budget": 22
+    }
+  ],
+  "deliveries": [
+    {
+      "id": "d1",
+      "trial": "a",
+      "phase": "prep",
+      "kind": "received",
+      "group": "g1"
+    },
+    {
+      "id": "d2",
+      "trial": "b",
+      "phase": "regenerate",
+      "kind": "requested",
+      "group": "g2"
+    }
+  ],
+  "connections": [
+    {
+      "group": "g1",
+      "sink": "s1",
+      "end": 13
+    },
+    {
+      "group": "g2",
+      "sink": "s1",
+      "start": 17
+    }
+  ]
+}
